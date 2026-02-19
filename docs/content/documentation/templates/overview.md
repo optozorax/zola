@@ -12,6 +12,8 @@ to learn more about it first.
 
 All templates live in the `templates` directory.  If you are not sure what variables are available in a template,
 you can place `{% raw %}{{ __tera_context }}{% endraw %}` in the template to print the whole context.
+If that dump is too large on content-heavy sites, use
+`{% raw %}{{ __tera_context_stripped }}{% endraw %}` to print a version with all `content` fields removed.
 
 A few variables are available on all templates except feeds and the sitemap:
 

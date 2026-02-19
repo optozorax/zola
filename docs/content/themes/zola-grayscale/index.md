@@ -276,6 +276,8 @@ The following sub-blocks are provided for further customisation:
 The `debug` macro can be used by setting `config.extra.debug` to `true`.
 This will then add a `debug` button to the footer of the page to allow you to
 inspect, by default, the `__tera_context` in a pop-out sidebar.
+For large sites, you can pass `__tera_context_stripped` instead to avoid dumping page/section
+`content` fields.
 
 If you want to debug other context information you can customise it like so.
 For example, to debug the `config` context:
