@@ -68,8 +68,9 @@ fn context_to_json(context: &Context) -> Result<JsonValue> {
     // Trigger a controlled undefined-variable error and reuse its key list.
     let render_error = tera
         .render(CONTEXT_KEYS_TEMPLATE_NAME, context)
-        .expect_err("internal context-key template must fail on missing variable")
-        .to_string();
+        .err()
+        .map(|err| err.to_string())
+        .unwrap_or_default();
     let keys = extract_context_keys_from_error(&render_error);
 
     let mut json_map = serde_json::Map::new();
